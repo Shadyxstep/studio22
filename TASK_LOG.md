@@ -264,3 +264,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: six nav links wrapped between 760px and 960px → links now fold into the menu below 960px; pill label could overflow a 320px screen → tighter pill under 360px
 - Follow-ups (not built): vouchers are not in llms.txt or the JSON-LD offers; the two owner-supplied voucher photos (pilates-reformer.jpg, gym-floor.jpg) are 840px wide, fine at card size but worth replacing with originals if they are ever shown larger
 - Decisions made where SPEC was silent: copy, prices and purchase links are the owner's (Nov 2026 voucher page); the page sits in the (home) route group so it uses the homepage chrome, and SiteChrome skips the V1 nav/footer there; the sticky pill promotes gift vouchers via V2_CONFIG.stickyPill.promo ("trial" switches it back); skip link now targets #v2-main so it works on both pages; alt text for the second Reformer photo authored
+
+## 2026-11-23 · Owner-directed — Eircode correction (A96 RX61 → A96 RX51) — APPROVED
+- Plan: correct the Eircode wherever the site shows or emits the address.
+- Changes: content/site.json (footer/contact address, JSON-LD postalCode), content/pages/contact.json (meta description), src/lib/seo.test.ts (expected postalCode)
+- Gates: typecheck ✓ · lint ✓ · test ✓ (124 passing)
+- Critic issues found → resolved: none
+- Follow-ups (not built): none
+- Decisions made where SPEC was silent: docs/source-text and docs/content-inventory.md still read A96 RX61 because they are a record of the old WordPress site, not served content

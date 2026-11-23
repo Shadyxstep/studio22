@@ -13,7 +13,7 @@ test("LocalBusiness JSON-LD carries the business facts from site.json", () => {
   expect(ld.name).toBe(site.name);
   expect(ld.telephone).toBe(site.contact.phone);
   expect(ld.address.streetAddress).toBe("77 Georges Street Upper");
-  expect(ld.address.postalCode).toBe("A96 RX61");
+  expect(ld.address.postalCode).toBe("A96 RX51");
   expect(ld.address.addressCountry).toBe("IE");
   expect(ld.sameAs).toEqual(site.social.map((s) => s.href));
   // must serialize cleanly for the inline script tag

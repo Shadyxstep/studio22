@@ -61,6 +61,24 @@
 
 - [~] **T4.1 Vercel deploy + domain cutover + old-URL redirects** — requires Vercel/DNS access: human task. Agent may prepare `vercel.json` redirects from old WordPress paths if asked.
 
+## Milestone 5 — Enquiry system (owner-directed 2026-11-24; spec: docs/enquiry-system/PLAN.md)
+
+Read docs/enquiry-system/PLAN.md before any task in this milestone. Its §2 amends SPEC.md for these tasks only (form backend, email
+provider, `@neondatabase/serverless`, network calls from enquiry routes only). Tests still make zero network calls. No feature flag:
+built on branch `feature/enquiry-system`, and merging it to `main` is the launch (PLAN §2.4).
+
+- [ ] **T5.1 Enquiry content + schemas** (PLAN §5, §7, §10)
+- [ ] **T5.2 Config, tokens, spam rules** (PLAN §5, §8)
+- [ ] **T5.3 Store + mailer interfaces, schema.sql, Neon dependency** (PLAN §3, §4, §5)
+- [ ] **T5.4 Templates, submit service, POST /api/enquiry** (PLAN §5, §7)
+- [ ] **T5.5 Signed action links** (PLAN §5)
+- [ ] **T5.6 EnquiryForm + wiring into the three mailto entry points** (PLAN §6)
+- [ ] **T5.7 Follow-ups, digest, weekly report, purge, cron route, vercel.json** (PLAN §3, §5, §7)
+- [ ] **T5.8 Metrics + baseline doc** (PLAN §1, §10)
+- [ ] **T5.9 Launch** — human-led (PLAN §11). Agent stops before this task.
+
+Acceptance criteria for each task: PLAN §10.
+
 ---
 
 ## Out of scope for v1 (SPEC §2 — do NOT build)

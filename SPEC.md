@@ -285,3 +285,10 @@ pnpm typecheck && pnpm lint && pnpm test
 - Typed error classes (`NotConfiguredError`, `ContentValidationError`); API routes map them to `{ ok: false, error }` envelopes.
 - Keep `.env.example` and the README quickstart updated in the same task that introduces a variable or command.
 - All `HUMAN TODO` placeholders (booking URL, contact details, Stripe keys, exercise.com links) are tracked in a README "Before launch" checklist, updated whenever one is added.
+
+
+## 15. Amendment 2026-11-24 — Enquiry system (owner-directed)
+
+Milestone 5 adds a form backend and email follow-ups. `docs/enquiry-system/PLAN.md` §2 lists exactly which rules in §2, §3, §5, §7 and
+§9 are relaxed for that milestone and how. Where PLAN.md and this SPEC disagree on a Milestone 5 task, PLAN.md wins; everything else in
+this SPEC is unchanged.

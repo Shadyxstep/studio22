@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import FaqsPage from "./faqs/page";
 import ContactPage from "./contact/page";
 import { loadEnquiryContent, loadFaqs, loadSite } from "@/lib/content/load";
@@ -22,7 +22,7 @@ test("faqs renders the accordion, or the contact-email empty state while faqs.js
   }
 });
 
-test("contact renders tel, the enquiry form button, map address and review CTA from content", () => {
+test("contact renders tel, the open enquiry form, the email as text, map address and review CTA from content", () => {
   const { container } = render(<ContactPage />);
 
   const tel = screen.getByRole("link", { name: site.contact.phone });
@@ -30,11 +30,12 @@ test("contact renders tel, the enquiry form button, map address and review CTA f
 
   const form = loadEnquiryContent().form;
   expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
-  const open = screen.getByRole("button", { name: form.openLabel });
-  expect(open.getAttribute("aria-expanded")).toBe("false");
-  fireEvent.click(open);
-  expect(open.getAttribute("aria-expanded")).toBe("true");
-  expect(screen.getByLabelText(form.nameLabel)).toBe(document.activeElement);
+  // The form is the point of the page: visible straight away, no toggle.
+  expect(screen.queryByRole("button", { name: form.openLabel })).toBeNull();
+  expect(screen.getByLabelText(form.nameLabel)).toBeDefined();
+  expect(screen.getByRole("button", { name: form.submitLabel })).toBeDefined();
+  expect(document.activeElement).toBe(document.body);
+  expect(screen.getByText(site.contact.email).tagName).toBe("P");
 
   const map = screen.getByRole("link", { name: site.contact.address });
   expect(map.getAttribute("href")).toBe(site.links.map);

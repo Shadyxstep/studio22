@@ -43,6 +43,7 @@ export function Visit({
             <a href={telHref(contact.phone)} {...cta("call", "visit")}>
               {formatPhone(contact.phone)}
             </a>
+            <span className="v2-vinfo__text">{contact.email}</span>
             <a href={site.links.whatsapp} {...cta("whatsapp", "visit")}>
               {content.whatsappLabel}
             </a>
@@ -54,7 +55,7 @@ export function Visit({
                 mailtoSubject: contact.mailtoSubject,
                 whatsapp: site.links.whatsapp,
               }}
-              buttonClassName="v2-vinfo__open"
+              buttonClassName="v2-btn v2-vinfo__open"
               panelClassName="v2-vinfo__form"
               buttonAttrs={cta("email", "visit")}
             />

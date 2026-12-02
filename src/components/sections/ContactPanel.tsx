@@ -2,7 +2,7 @@ import { Reveal } from "@/components/motion";
 import { Button } from "@/components/ui/Button";
 import type { Globals } from "@/lib/content/load";
 import type { Section } from "@/lib/content/schema";
-import { EnquiryDisclosure } from "./EnquiryDisclosure";
+import { EnquiryForm } from "./EnquiryForm";
 
 type Props = {
   section: Extract<Section, { type: "contactPanel" }>;
@@ -31,42 +31,43 @@ export function ContactPanel({ section, globals }: Props) {
           </div>
         </div>
 
-        <ul className="flex flex-col border-t border-line">
-          <li className="border-b border-line py-6">
-            <a
-              href={`tel:${contact.phone}`}
-              className="font-display text-xl text-bone transition-colors duration-300 hover:text-sage"
-            >
-              {contact.phone}
-            </a>
-          </li>
-          <li className="border-b border-line py-6">
-            <EnquiryDisclosure
-              content={globals.enquiry.form}
-              source="contact"
-              fallback={{
-                email: contact.email,
-                mailtoSubject: contact.mailtoSubject,
-                whatsapp: links.whatsapp,
-              }}
-              buttonClassName="font-display text-xl text-bone transition-colors duration-300 hover:text-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
-              panelClassName="pt-6"
-            />
-          </li>
-          <li className="border-b border-line py-6">
-            <a
-              href={links.map}
-              className="text-sm leading-7 text-mid transition-colors duration-300 hover:text-bone"
-            >
-              {contact.address}
-            </a>
-          </li>
-          {contact.hours && (
+        <div className="flex flex-col gap-10">
+          <EnquiryForm
+            content={globals.enquiry.form}
+            source="contact"
+            fallback={{
+              email: contact.email,
+              mailtoSubject: contact.mailtoSubject,
+              whatsapp: links.whatsapp,
+            }}
+          />
+          <ul className="flex flex-col border-t border-line">
             <li className="border-b border-line py-6">
-              <p className="text-sm leading-7 text-mid">{contact.hours}</p>
+              <a
+                href={`tel:${contact.phone}`}
+                className="font-display text-xl text-bone transition-colors duration-300 hover:text-sage"
+              >
+                {contact.phone}
+              </a>
             </li>
-          )}
-        </ul>
+            <li className="border-b border-line py-6">
+              <p className="font-display text-xl text-bone">{contact.email}</p>
+            </li>
+            <li className="border-b border-line py-6">
+              <a
+                href={links.map}
+                className="text-sm leading-7 text-mid transition-colors duration-300 hover:text-bone"
+              >
+                {contact.address}
+              </a>
+            </li>
+            {contact.hours && (
+              <li className="border-b border-line py-6">
+                <p className="text-sm leading-7 text-mid">{contact.hours}</p>
+              </li>
+            )}
+          </ul>
+        </div>
       </Reveal>
     </section>
   );

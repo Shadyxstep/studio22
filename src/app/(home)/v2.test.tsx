@@ -115,6 +115,12 @@ test("visit: discovery call, phone, enquiry form button and the existing WhatsAp
   const email = visit.querySelector('[data-cta-id="email"]') as HTMLElement;
   expect(email.tagName).toBe("BUTTON");
   expect(email.textContent).toBe(loadEnquiryContent().form.openLabel);
+  expect(email.className).toContain("v2-btn");
+  expect(email.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(email);
+  expect(email.getAttribute("aria-expanded")).toBe("true");
+  expect(within(visit).getByLabelText(loadEnquiryContent().form.nameLabel)).toBe(document.activeElement);
+  expect(within(visit).getByText(site.contact.email).tagName).toBe("SPAN");
   expect(visit.querySelector('a[href^="mailto:"]')).toBeNull();
   expect(visit.querySelector('[data-cta-id="whatsapp"]')?.getAttribute("href")).toBe(site.links.whatsapp);
   expect(visit.querySelector('[data-cta-id="book_discovery_call"]')?.getAttribute("href")).toBe(site.links.booking);

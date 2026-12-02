@@ -345,3 +345,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 
 ## 2026-12-02 · Owner-directed — drop the baseline speed test
 - Leo: the launch test is of the new system's functionality, not the studio's current reply time. Removed docs/enquiry-system/BASELINE.md and its README step; PLAN §1 and §11 note the change. The weekly report's reply-time numbers are unchanged.
+
+## 2026-12-02 · Owner-directed — Enquiry form visibility (contact page open, homepage button, email as text) — APPROVED
+- Plan: show the form by default on /contact, make the homepage trigger a real button, and show the email address as plain text on both.
+- Changes: src/components/sections/ContactPanel.tsx, src/app/(home)/_components/Visit.tsx, src/app/(home)/v2.css, tests: faqs-contact, v2
+- Gates: typecheck ✓ · lint ✓ · test ✓ (265 passing)
+- Critic issues found → resolved: the nested list in ContactPanel was mis-indented after the move → re-indented
+- Follow-ups (not built): none
+- Decisions made where SPEC was silent: on /contact the form sits above the phone, email and address rows and does not take focus on load; the homepage keeps the form collapsed (its main action is the discovery call) behind an outlined button matching the dark "Book a discovery call" button; the email is plain selectable text, not a mailto link, so enquiries still come through the form

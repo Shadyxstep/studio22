@@ -2421,27 +2421,30 @@ html.lenis body {
   --color-line: #d9d5cc;
   --color-mid: #6b675f;
 }
-.v2-vinfo__open {
+.v2-vinfo__text {
   display: flex;
   align-items: center;
   min-height: 44px;
-  width: fit-content;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  font: inherit;
   font-size: 16px;
   font-weight: 400;
+}
+/* Outline partner to the dark "Book a discovery call" button. */
+.v2-visit .v2-vinfo__open {
+  margin-top: 12px;
+  width: fit-content;
+  background: none;
+  border-color: var(--bg);
+  font-family: inherit;
   color: var(--bg);
   cursor: pointer;
-  transition: border-color 0.3s var(--ease);
 }
-.v2-vinfo__open:hover {
-  border-color: var(--bg);
+.v2-visit .v2-vinfo__open:hover {
+  background: var(--bg);
+  color: var(--text);
+  transform: translateY(-1px);
 }
 .v2-vinfo__form {
-  padding-top: 12px;
+  padding-top: 20px;
 }
 .v2-vinfo__form a {
   min-height: 0;

@@ -35,8 +35,11 @@ export function enquiryInputSchema(packages: Pick<Package, "id">[]) {
     message: optionalText(MESSAGE_MAX, "message"),
     /** Honeypot: hidden from people, so anything in it means a bot. */
     company: z.string().max(0, "company must be empty").optional(),
-    /** When the form was rendered (ms since epoch), for the min-fill-time check. */
-    t: z.number().int().positive("t must be the form render time"),
+    /**
+     * How long the form was open before sending, in ms, measured on the
+     * visitor's device (min-fill-time check; see spam.ts for why not a timestamp).
+     */
+    t: z.number().int().nonnegative("t must be the time the form was open, in ms"),
   });
 }
 

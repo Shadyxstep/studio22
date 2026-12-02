@@ -13,7 +13,7 @@ const valid = {
   packageId: "strength-trial",
   message: "Do you have early classes?",
   company: "",
-  t: 1_764_000_000_000,
+  t: 12_000,
 };
 
 function issuesFor(input: unknown): string[] {
@@ -40,7 +40,7 @@ describe("EnquiryInput", () => {
     ["filled honeypot", { company: "Acme Ltd" }, "company: company must be empty"],
     ["message over 1000 chars", { message: "x".repeat(1001) }, "message: message must be 1000 characters or fewer"],
     ["unknown interest", { interest: "yoga" }, "interest: interest is not recognised"],
-    ["missing render time", { t: undefined }, "t:"],
+    ["missing fill time", { t: undefined }, "t:"],
   ])("rejects %s with a useful message", (_label, patch, expected) => {
     const issues = issuesFor({ ...valid, ...patch });
     expect(issues.some((i) => i.startsWith(expected))).toBe(true);

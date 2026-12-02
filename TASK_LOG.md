@@ -280,3 +280,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: first-draft golf and membership intros made claims the catalog doesn't support ("open to members", "most members choose") → rewritten to state only catalog facts; a type cast over Object.fromEntries for the action pages → four explicit keys
 - Follow-ups (not built): none
 - Decisions made where SPEC was silent: all form, email, digest, report and action-page copy is new draft copy by Claude Code, flagged `_meta.draft: true` for owner sign-off at T5.9 (PLAN §2.6); reply packages per interest follow PLAN §7, with golf → trackman-unlimited + trackman-strength and "other" → complete-studio; packageId is validated against the live catalog by building the schema from loadPackages(); no privacy page exists, so the form shows a one-line privacy note with no link (owner to confirm wording)
+
+## 2026-12-02 · T5.2 — Config, tokens, spam rules — APPROVED
+- Plan: env-driven config with no flag, HMAC action tokens, honeypot/fill-time/rate-limit rules, Dublin time helpers they share.
+- Changes: src/lib/enquiry/{config,tokens,spam,time}.ts (new), src/lib/enquiry/config-tokens-spam.test.ts (new), src/lib/enquiry/schema.ts + schema.test.ts (`t` semantics), .env.example
+- Gates: typecheck ✓ · lint ✓ · test ✓ (161 passing)
+- Critic issues found → resolved: a client-side render timestamp compared with the server clock would silently drop real visitors whose clock runs fast → `t` is now the time the form was open, measured on the device
+- Follow-ups (not built): none
+- Decisions made where SPEC was silent: no `STUDIO22_ENQUIRIES` flag (Leo, 2 Dec, cut-over rule; PLAN §2.4 amended): configured = all eight PLAN §8 vars present, signing secret ≥32 chars; ENQUIRY_REPORT_CC is required rather than optional; the IP hash salt is the Dublin date plus the signing secret; tokens carry exp in ms and use `payload.signature` base64url

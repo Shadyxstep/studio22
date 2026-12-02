@@ -26,7 +26,7 @@ export type Rendered = {
   headers?: Record<string, string>;
 };
 
-type Block =
+export type Block =
   | { kind: "p"; text: string }
   | { kind: "link"; text: string; href: string; label?: string }
   | { kind: "small"; text: string; href?: string };
@@ -69,7 +69,7 @@ function renderHtml(blocks: Block[]): string {
   return `<!doctype html><html><body style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#1a1816;max-width:560px">\n${body}\n</body></html>`;
 }
 
-function render(subject: string, blocks: Block[], headers?: Record<string, string>): Rendered {
+export function render(subject: string, blocks: Block[], headers?: Record<string, string>): Rendered {
   return { subject, text: renderText(blocks), html: renderHtml(blocks), ...(headers ? { headers } : {}) };
 }
 
@@ -84,7 +84,7 @@ export function replyPackages(lead: Pick<Lead, "interest">, ctx: TemplateContext
   return ids.flatMap((id) => ctx.packages.filter((p) => p.id === id));
 }
 
-const packageLine = (pkg: Package) => `${pkg.name} (${formatPrice(pkg)})`;
+export const packageLine = (pkg: Package) => `${pkg.name} (${formatPrice(pkg)})`;
 
 /** Footer every visitor email carries (PLAN §7): unsubscribe link + address. */
 function visitorFooter(lead: Lead, ctx: TemplateContext): { blocks: Block[]; headers: Record<string, string> } {

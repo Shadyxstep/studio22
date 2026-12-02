@@ -23,6 +23,8 @@ function respond(status: number) {
 function fillAndSend() {
   fireEvent.change(screen.getByLabelText(form.nameLabel), { target: { value: "Áine O'Brien" } });
   fireEvent.change(screen.getByLabelText(form.emailLabel), { target: { value: "aine@example.com" } });
+  const interest = screen.getByLabelText(form.interestLabel) as HTMLSelectElement;
+  if (!interest.value) fireEvent.change(interest, { target: { value: "gym-trial" } });
   fireEvent.click(screen.getByRole("button", { name: form.submitLabel }));
 }
 
@@ -50,7 +52,22 @@ describe("EnquiryForm", () => {
     expect(name.getAttribute("aria-invalid")).toBe("true");
     expect(document.getElementById(name.getAttribute("aria-describedby")!)?.textContent).toBe(form.errors.name);
     expect(screen.getByText(form.errors.email)).toBeDefined();
+    expect(screen.getByText(form.errors.interest)).toBeDefined();
     expect(document.activeElement).toBe(name);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  test("the interest starts unchosen and must be picked: nobody lands in 'Something else' by default", () => {
+    render(<EnquiryForm content={form} source="contact" fallback={fallback} />);
+    const interest = screen.getByLabelText(form.interestLabel) as HTMLSelectElement;
+    expect(interest.value).toBe("");
+    expect((screen.getByRole("option", { name: form.interestPlaceholder }) as HTMLOptionElement).disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText(form.nameLabel), { target: { value: "Áine O'Brien" } });
+    fireEvent.change(screen.getByLabelText(form.emailLabel), { target: { value: "aine@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: form.submitLabel }));
+    expect(interest.getAttribute("aria-invalid")).toBe("true");
+    expect(document.getElementById(interest.getAttribute("aria-describedby")!)?.textContent).toBe(form.errors.interest);
+    expect(document.activeElement).toBe(interest);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

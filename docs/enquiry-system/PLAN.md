@@ -140,6 +140,10 @@ Routes:
   (gym-trial → Strength Membership Trial €120 + Unlimited Gym; reformer-intro → Reformer Intro 5-session pack €120 + Pilates Membership;
   golf → Trackman packages; membership → Complete Studio Package); the direct exercise.com purchase link; the discovery-call booking
   link from `site.json`; the WhatsApp link; "just reply to this email" line. Plain, warm, under 150 words, no em dashes.
+- **"Something else" is not a sales lead** (owner-directed, 2 Dec 2026): suppliers, job seekers and existing members pick it, so its
+  instant reply is a plain acknowledgement (greeting, "one of the team will reply personally", sign-off, footer) with no packages or
+  booking links, and it never gets follow-ups. The owner alert and digest are unchanged. Because of this the form has no default
+  interest: the visitor must choose one (`form.interestPlaceholder`, `form.errors.interest`).
 - **Follow-up 1** (day 2, if still open): short, one question ("did you get a chance to look at the trial?"), same thread subject.
 - **Follow-up 2** (day 5, if still open): last note, offers a call, says this is the final email.
 - Every visitor email ends with a one-click unsubscribe link (signed token) and the studio address.

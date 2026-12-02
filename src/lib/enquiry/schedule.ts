@@ -1,3 +1,4 @@
+import { isSalesInterest } from "./interest";
 import type { Lead } from "./store";
 import { dublinMinutes, dublinParts } from "./time";
 
@@ -28,12 +29,14 @@ export function inBusinessHours(now: Date): boolean {
 /**
  * The follow-up due for this lead right now, if any. Nothing for leads that
  * are closed (booked, not interested, paused, unsubscribed), nothing outside
- * business hours, and nothing when the instant reply never went out: the
- * owner was told to reply personally, so "did you see our options?" would
- * make no sense.
+ * business hours, and nothing when no options were ever sent: either the
+ * instant reply failed or the enquiry was "Something else". In both cases
+ * the owner replies personally, so "did you see our options?" would make no
+ * sense.
  */
 export function dueActions(lead: Lead, now: Date): DueAction[] {
-  if (lead.status !== "open" || lead.autoReplyAt === null || !inBusinessHours(now)) return [];
+  if (lead.status !== "open" || lead.autoReplyAt === null || !isSalesInterest(lead.interest)) return [];
+  if (!inBusinessHours(now)) return [];
   const age = now.getTime() - lead.createdAt.getTime();
   if (lead.followup1At === null) return age >= FOLLOWUP1_AFTER_MS ? ["followup1"] : [];
   if (

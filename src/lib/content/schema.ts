@@ -541,12 +541,13 @@ export const EnquiryContentSchema = z.object({
     emailLabel: Text,
     phoneLabel: Text,
     interestLabel: Text,
+    interestPlaceholder: Text,
     interests: z.record(z.enum(INTERESTS), Text),
     messageLabel: Text,
     submitLabel: Text,
     submittingLabel: Text,
     privacyNote: Text,
-    errors: z.object({ name: Text, email: Text, message: Text }),
+    errors: z.object({ name: Text, email: Text, interest: Text, message: Text }),
     success: z.object({ heading: Text, body: Text }),
     failure: z.object({ heading: Text, body: Text, rateLimited: Text, whatsappLabel: Text }),
   }),
@@ -560,10 +561,13 @@ export const EnquiryContentSchema = z.object({
       signoff: Text,
       unsubscribeLine: Text,
     }),
-    /** One instant reply per interest; packageIds must exist in packages.json (content test). */
+    /**
+     * One instant reply per interest; packageIds must exist in packages.json.
+     * Sales interests list 1-3 packages; "other" lists none (content test).
+     */
     replies: z.record(
       z.enum(INTERESTS),
-      z.object({ subject: Text, intro: Text, packageIds: z.array(Text).min(1).max(3) }),
+      z.object({ subject: Text, intro: Text, packageIds: z.array(Text).max(3) }),
     ),
     followup1: z.object({ body: Text }),
     followup2: z.object({ body: Text }),

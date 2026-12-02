@@ -55,6 +55,8 @@ describe("dueActions", () => {
       [],
     ],
     ["no instant reply went out: owner handles it", lead(created, { autoReplyAt: null }), "2026-12-03T10:00:00Z", []],
+    ["'Something else' day 2: never followed up", lead(created, { interest: "other" }), "2026-12-03T10:00:00Z", []],
+    ["'Something else' day 5: never followed up", lead(created, { interest: "other" }), "2026-12-06T10:00:00Z", []],
   ])("%s", (_label, l, now, expected) => {
     expect(dueActions(l, at(now))).toEqual(expected);
   });

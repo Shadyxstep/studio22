@@ -11,3 +11,11 @@ export function interestForPackage(pkg: Pick<Package, "category" | "billing">): 
   if (pkg.billing === "one-time") return pkg.category === "pilates" ? "reformer-intro" : "gym-trial";
   return "membership";
 }
+
+/**
+ * "Something else" is where suppliers, job seekers and existing members end
+ * up, so it is not treated as a sales lead: the instant reply is a plain
+ * acknowledgement (no packages, no booking links) and no follow-ups go out.
+ * The owner still gets the alert and replies personally.
+ */
+export const isSalesInterest = (interest: Interest): boolean => interest !== "other";

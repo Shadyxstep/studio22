@@ -353,3 +353,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: the nested list in ContactPanel was mis-indented after the move → re-indented
 - Follow-ups (not built): none
 - Decisions made where SPEC was silent: on /contact the form sits above the phone, email and address rows and does not take focus on load; the homepage keeps the form collapsed (its main action is the discovery call) behind an outlined button matching the dark "Book a discovery call" button; the email is plain selectable text, not a mailto link, so enquiries still come through the form
+
+## 2026-12-02 · Owner-directed — "Something else" enquiries: acknowledgement only, no follow-ups — APPROVED
+- Plan: off-topic enquiries (suppliers, jobs, existing members) were getting a package pitch and two sales follow-ups; make "Something else" a plain acknowledgement and stop its follow-ups.
+- Changes: content/enquiry.json, src/lib/content/schema.ts, src/lib/enquiry/{interest,templates,schedule}.ts, src/components/sections/EnquiryForm.tsx, docs/enquiry-system/PLAN.md (§7 note), tests: templates-service, schedule, content, enquiry-form
+- Gates: typecheck ✓ · lint ✓ · test ✓ (269 passing)
+- Critic issues found → resolved: the form pre-selected "Something else", so every visitor who left the dropdown alone would have lost the package reply and the follow-ups → the interest now starts unchosen and is required (placeholder option + linked error, focus goes to it)
+- Follow-ups (not built): the owner alert for a "Something else" enquiry still shows the "Pause follow-ups" button although none are scheduled (harmless); a genuine buyer who picks "Something else" gets no automatic nudges, only the owner's personal reply
+- Decisions made where SPEC was silent: the rule lives in one helper (`isSalesInterest`) used by both the reply template and the follow-up schedule; the acknowledgement keeps the unsubscribe footer and studio address like every visitor email; new draft strings `form.interestPlaceholder` ("Choose one") and `form.errors.interest` await owner sign-off with the rest

@@ -45,7 +45,6 @@ describe("instant reply", () => {
     ["reformer-intro", ["Reformer Intro 5-session pack (One Time Payment: €120)", "Pilates Membership (€50/week)"]],
     ["golf", ["Trackman Unlimited Membership (€60/week)", "Trackman & Strength Package (€85/week)"]],
     ["membership", ["Complete Studio Package (€75/week)"]],
-    ["other", ["Complete Studio Package (€75/week)"]],
   ])("%s lists the right packages, priced to the cent, with their buy links", (interest, lines) => {
     const reply = renderInstantReply(lead({ interest }), ctx);
     for (const line of lines) expect(reply.text).toContain(line);
@@ -53,6 +52,20 @@ describe("instant reply", () => {
       expect(reply.text).toContain(ctx.packages.find((p) => p.id === id)!.purchaseUrl!);
     }
     expect(reply.subject).toBe(ctx.content.emails.replies[interest].subject);
+  });
+
+  test("'Something else' is a plain acknowledgement: no packages, prices or booking links", () => {
+    const reply = renderInstantReply(lead({ interest: "other" }), ctx);
+    const { common, replies } = ctx.content.emails;
+    expect(reply.subject).toBe(replies.other.subject);
+    expect(reply.quote).toBe(["Hi Áine,", replies.other.intro, common.signoff].join("\n\n"));
+    expect(reply.text).not.toContain("€");
+    for (const pkg of ctx.packages) expect(reply.text).not.toContain(pkg.purchaseUrl!);
+    expect(reply.text).not.toContain(ctx.site.links.booking);
+    expect(reply.text).not.toContain(ctx.site.links.whatsapp);
+    // Still a visitor email: unsubscribe link and studio address.
+    expect(actionsIn(reply.text)).toEqual([expect.objectContaining({ action: "unsubscribe" })]);
+    expect(reply.text.trimEnd().endsWith(ctx.site.contact.address)).toBe(true);
   });
 
   test("greets by first name and carries the booking, WhatsApp and reply-by-email lines", () => {

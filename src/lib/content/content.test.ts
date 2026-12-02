@@ -194,6 +194,13 @@ describe("enquiry.json (Milestone 5 enquiry system)", () => {
     }
   });
 
+  test("sales replies offer 1-3 packages; 'Something else' is an acknowledgement and offers none", () => {
+    for (const [interest, reply] of Object.entries(enquiry.emails.replies)) {
+      if (interest === "other") expect(reply.packageIds).toEqual([]);
+      else expect(reply.packageIds.length, interest).toBeGreaterThanOrEqual(1);
+    }
+  });
+
   test("no em dashes in email copy (PLAN §7)", () => {
     expect(JSON.stringify(enquiry.emails)).not.toContain("—");
   });

@@ -10,6 +10,7 @@
     "emailLabel": "Email",
     "phoneLabel": "Phone (optional)",
     "interestLabel": "What are you interested in?",
+    "interestPlaceholder": "Choose one",
     "interests": {
       "gym-trial": "Trying the gym",
       "reformer-intro": "Reformer Pilates",
@@ -24,6 +25,7 @@
     "errors": {
       "name": "Please add your name.",
       "email": "Please check your email address.",
+      "interest": "Please choose what you're interested in.",
       "message": "Please keep your message under 1000 characters."
     },
     "success": {
@@ -81,10 +83,8 @@
       },
       "other": {
         "subject": "Thanks for contacting Studio 22",
-        "intro": "Thanks for getting in touch. We've got your message and one of the team will reply personally. In the meantime, here is our most popular option:",
-        "packageIds": [
-          "complete-studio"
-        ]
+        "intro": "Thanks for getting in touch. We've got your message and one of the team will reply personally.",
+        "packageIds": []
       }
     },
     "followup1": {

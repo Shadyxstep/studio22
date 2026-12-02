@@ -29,7 +29,7 @@ type Props = {
 };
 
 type Status = "idle" | "submitting" | "success" | "failed" | "rate-limited";
-type CheckedField = "name" | "email" | "message";
+type CheckedField = "name" | "email" | "interest" | "message";
 
 const MESSAGE_MAX = 1000;
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -42,12 +42,14 @@ export function EnquiryForm({ content, source, interest, packageId, fallback, au
   const successRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const interestRef = useRef<HTMLSelectElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const [values, setValues] = useState({
     name: "",
     email: "",
     phone: "",
-    interest: interest ?? ("other" as Interest),
+    // No default: the visitor chooses, so nobody lands in "Something else" by accident.
+    interest: interest ?? ("" as Interest | ""),
     message: "",
     company: "",
   });
@@ -69,6 +71,7 @@ export function EnquiryForm({ content, source, interest, packageId, fallback, au
     const found: Partial<Record<CheckedField, string>> = {};
     if (!values.name.trim()) found.name = content.errors.name;
     if (!EMAIL_SHAPE.test(values.email.trim())) found.email = content.errors.email;
+    if (!values.interest) found.interest = content.errors.interest;
     if (values.message.length > MESSAGE_MAX) found.message = content.errors.message;
     return found;
   }
@@ -78,9 +81,9 @@ export function EnquiryForm({ content, source, interest, packageId, fallback, au
     if (status === "submitting") return;
     const found = validate();
     setErrors(found);
-    const first = (["name", "email", "message"] as const).find((f) => found[f]);
+    const first = (["name", "email", "interest", "message"] as const).find((f) => found[f]);
     if (first) {
-      ({ name: nameRef, email: emailRef, message: messageRef })[first].current?.focus();
+      ({ name: nameRef, email: emailRef, interest: interestRef, message: messageRef })[first].current?.focus();
       return;
     }
     setStatus("submitting");
@@ -196,18 +199,30 @@ export function EnquiryForm({ content, source, interest, packageId, fallback, au
           {content.interestLabel}
         </label>
         <select
+          ref={interestRef}
           id={fieldId("interest")}
           name="interest"
+          required
           value={values.interest}
           onChange={(e) => set("interest")(e.target.value)}
+          aria-invalid={errors.interest ? true : undefined}
+          aria-describedby={describe("interest")}
           className={inputCls}
         >
+          <option value="" disabled>
+            {content.interestPlaceholder}
+          </option>
           {INTERESTS.map((i) => (
             <option key={i} value={i}>
               {content.interests[i]}
             </option>
           ))}
         </select>
+        {errors.interest && (
+          <p id={`${fieldId("interest")}-error`} className={errorCls}>
+            {errors.interest}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col gap-2 sm:col-span-2">

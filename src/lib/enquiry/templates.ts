@@ -1,5 +1,6 @@
 import type { EnquiryAction, EnquiryContent, Package, Site } from "@/lib/content/schema";
 import { formatPrice } from "@/lib/format";
+import { isSalesInterest } from "./interest";
 import type { Lead } from "./store";
 import { signToken } from "./tokens";
 
@@ -106,20 +107,26 @@ export function renderInstantReply(lead: Lead, ctx: TemplateContext): InstantRep
   const { common, replies } = ctx.content.emails;
   const reply = replies[lead.interest];
   const footer = visitorFooter(lead, ctx);
+  // Not a sales lead ("Something else"): acknowledge only, the owner replies personally.
+  const offer: Block[] = isSalesInterest(lead.interest)
+    ? [
+        ...replyPackages(lead, ctx).map(
+          (pkg): Block => ({
+            kind: "link",
+            text: packageLine(pkg),
+            href: pkg.purchaseUrl ?? `${ctx.siteUrl}/packages`,
+            label: common.buyLabel,
+          }),
+        ),
+        { kind: "link", text: common.callLine, href: ctx.site.links.booking },
+        { kind: "link", text: common.whatsappLine, href: ctx.site.links.whatsapp },
+        { kind: "p", text: common.replyLine },
+      ]
+    : [];
   const blocks: Block[] = [
     { kind: "p", text: fill(common.greeting, { firstName: firstName(lead.name) }) },
     { kind: "p", text: reply.intro },
-    ...replyPackages(lead, ctx).map(
-      (pkg): Block => ({
-        kind: "link",
-        text: packageLine(pkg),
-        href: pkg.purchaseUrl ?? `${ctx.siteUrl}/packages`,
-        label: common.buyLabel,
-      }),
-    ),
-    { kind: "link", text: common.callLine, href: ctx.site.links.booking },
-    { kind: "link", text: common.whatsappLine, href: ctx.site.links.whatsapp },
-    { kind: "p", text: common.replyLine },
+    ...offer,
     { kind: "p", text: common.signoff },
   ];
   return {

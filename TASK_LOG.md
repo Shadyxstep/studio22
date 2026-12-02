@@ -304,3 +304,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: the owner alert quoted the visitor's full reply including their unsubscribe link, so one stray click by the owner could unsubscribe a lead → the alert quotes the reply without its footer; a `clientIp` export from route.ts would fail Next's route-export check at build → moved to src/lib/enquiry/http.ts
 - Follow-ups (not built): none
 - Decisions made where SPEC was silent: the owner alert's Reply-To is the enquirer's address, so hitting reply answers them directly; visitor emails carry RFC 8058 List-Unsubscribe headers; follow-ups reuse the instant-reply subject with "Re: " to stay in one thread; bot hits (honeypot or under 3s) return 200 before validation; unexpected failures return a 500 `server-error` envelope and are logged; error codes are kebab-case as PLAN §5 writes them (the older checkout route uses snake_case)
+
+## 2026-12-02 · T5.5 — Signed action links — APPROVED
+- Plan: /api/enquiry/action with GET → confirm page and POST → apply + result page, all copy from content/enquiry.json.
+- Changes: src/lib/enquiry/action.ts (new), src/app/api/enquiry/action/route.ts + route.test.ts (new)
+- Gates: typecheck ✓ · lint ✓ · test ✓ (207 passing)
+- Critic issues found → resolved: none beyond the design change below
+- Follow-ups (not built): no way to un-pause or reopen a lead without an admin UI (out of scope per PLAN §2.1)
+- Decisions made where SPEC was silent: PLAN §5 had GET apply the action; Outlook Safe Links and Gmail prefetch every link in an email, which would mark leads booked or unsubscribed with nobody clicking, so GET only shows a confirm page and its button POSTs (PLAN §5 amended); the POST doubles as the RFC 8058 one-click unsubscribe endpoint; a visitor unsubscribe after the owner marked the lead booked or not-interested keeps the owner's outcome (closed leads get no more emails anyway); purged leads and bad or expired tokens show the same 400 "link expired" page; events are logged as `status:<new status>` with {from, via}

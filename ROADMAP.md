@@ -74,7 +74,7 @@ built on branch `feature/enquiry-system`, and merging it to `main` is the launch
 - [x] **T5.5 Signed action links** (PLAN §5)
 - [x] **T5.6 EnquiryForm + wiring into the three mailto entry points** (PLAN §6)
 - [x] **T5.7 Follow-ups, digest, weekly report, purge, cron route, vercel.json** (PLAN §3, §5, §7)
-- [ ] **T5.8 Metrics + baseline doc** (PLAN §1, §10)
+- [x] **T5.8 Metrics + baseline doc** (PLAN §1, §10)
 - [ ] **T5.9 Launch** — human-led (PLAN §11). Agent stops before this task.
 
 Acceptance criteria for each task: PLAN §10.

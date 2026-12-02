@@ -73,3 +73,18 @@ At payments activation only (SPEC §10):
       `content/packages.json`
 - [ ] Implement webhook signature verification + `checkout.session.completed`
       (TODO documented in `src/app/api/webhooks/stripe/route.ts`)
+
+Enquiry system launch (Milestone 5, T5.9; full checklist in `docs/enquiry-system/PLAN.md` §11).
+No feature flag: merging `feature/enquiry-system` to `main` is the launch, so do these first:
+
+- [ ] Baseline speed test logged in `docs/enquiry-system/BASELINE.md`
+- [ ] Owner signs off every string in `content/enquiry.json`, then sets `_meta.draft` to `false`
+- [ ] Owner confirms the privacy line under the form (no privacy page exists yet)
+- [ ] Neon Postgres on project `studio22` (Vercel Marketplace) + run `docs/enquiry-system/schema.sql`
+- [ ] Resend: verify `studio-22.ie`, add its DKIM/return-path records, and **merge** SPF with
+      Google Workspace's include (replacing it breaks the owner's mail)
+- [ ] Vercel env (Production + Preview): `DATABASE_URL`, `RESEND_API_KEY`, `ENQUIRY_FROM`,
+      `ENQUIRY_REPLY_TO`, `ENQUIRY_OWNER_ALERT_TO` (owner's inbox), `ENQUIRY_REPORT_CC`,
+      `ENQUIRY_SIGNING_SECRET` (`openssl rand -hex 32`), `CRON_SECRET`
+- [ ] Smoke test on the branch preview: each interest, owner alert, action links, unsubscribe,
+      cron route called by hand with the secret

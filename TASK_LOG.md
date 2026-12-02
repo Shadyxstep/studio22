@@ -328,3 +328,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: a follow-up asking "did you see our options?" would go to leads whose instant reply had failed (the owner was told to reply personally) → follow-ups only go to leads with auto_reply_at set; after an outage both follow-ups could fire in the same hour → follow-up 2 waits at least 24h after follow-up 1
 - Follow-ups (not built): open leads that never answer stay in the digest's "Still open" and "Worth a phone call" lists until the owner clicks an outcome; an auto-close after N days may be wanted once real volume is visible
 - Decisions made where SPEC was silent: "day 2 / day 5" = 48h / 120h after the enquiry, sent at the next 15-minute tick inside 09:00–19:00 Dublin (any day); a claimed send that fails is logged as `followupN-failed` and not retried, trading a rare missed follow-up for never sending a duplicate; the digest is skipped when nothing is new and nothing is open; the weekly report counts leads created in the previous Mon–Sun Dublin week, and "booked" counts leads marked booked during that week whatever their enquiry date; metrics.ts (weeklyStats, median, formatDuration) landed here because the report needs it, fixture tests follow in T5.8; Vercel team is on Pro, so a `*/15` cron schedule is allowed (Hobby only allows daily)
+
+## 2026-12-02 · T5.8 — Metrics + baseline doc — APPROVED
+- Plan: fixture tests for the weekly-report numbers and a pre-launch baseline template.
+- Changes: src/lib/enquiry/metrics.test.ts (new), docs/enquiry-system/BASELINE.md (new), README.md (enquiry launch checklist)
+- Gates: typecheck ✓ · lint ✓ · test ✓ (265 passing)
+- Critic issues found → resolved: the Milestone 5 HUMAN TODOs (owner inbox, Resend domain, privacy wording, copy sign-off) were not yet in README "Before launch" as SPEC §14 requires → added
+- Follow-ups (not built): none
+- Decisions made where SPEC was silent: window boundaries are [from, to) and tested at both edges; the median excludes leads whose instant reply failed (they have no reply time) rather than counting them as infinite; BASELINE.md also has an optional WhatsApp/Instagram row for context

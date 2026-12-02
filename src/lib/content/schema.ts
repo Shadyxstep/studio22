@@ -572,6 +572,15 @@ export const EnquiryContentSchema = z.object({
     alert: z.object({
       subject: Text,
       intro: Text,
+      fields: z.object({
+        name: Text,
+        email: Text,
+        phone: Text,
+        interest: Text,
+        package: Text,
+        source: Text,
+        message: Text,
+      }),
       replySent: Text,
       replyFailed: Text,
       actionsIntro: Text,

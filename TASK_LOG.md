@@ -296,3 +296,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: MemoryLeadStore.claimJob dropped the `at` argument the interface passes → now records it
 - Follow-ups (not built): none
 - Decisions made where SPEC was silent: follow-up idempotency is an atomic `update … where followupN_at is null and status = 'open' returning id` claim, so two overlapping cron runs can't both send; added an `enquiry_jobs` table (PLAN §4 amended) as the once-only guard for digest and weekly report; added a status check constraint and an (ip_hash, created_at) index for the rate-limit query; ResendMailer takes an injectable fetch, so its request shape is unit-tested with no network
+
+## 2026-12-02 · T5.4 — Templates, submit service, POST /api/enquiry — APPROVED
+- Plan: pure per-interest templates (text + HTML from one block list), submitEnquiry orchestrating store → reply → owner alert, and the POST route with the PLAN §5 envelopes.
+- Changes: src/lib/enquiry/{templates,service,deps,http,testing}.ts (new), src/app/api/enquiry/route.ts + route.test.ts (new), src/lib/enquiry/templates-service.test.ts (new), content/enquiry.json + src/lib/content/schema.ts (owner-alert field labels), src/lib/enquiry/config-tokens-spam.test.ts (shared TEST_ENV)
+- Gates: typecheck ✓ · lint ✓ · test ✓ (193 passing)
+- Critic issues found → resolved: the owner alert quoted the visitor's full reply including their unsubscribe link, so one stray click by the owner could unsubscribe a lead → the alert quotes the reply without its footer; a `clientIp` export from route.ts would fail Next's route-export check at build → moved to src/lib/enquiry/http.ts
+- Follow-ups (not built): none
+- Decisions made where SPEC was silent: the owner alert's Reply-To is the enquirer's address, so hitting reply answers them directly; visitor emails carry RFC 8058 List-Unsubscribe headers; follow-ups reuse the instant-reply subject with "Re: " to stay in one thread; bot hits (honeypot or under 3s) return 200 before validation; unexpected failures return a 500 `server-error` envelope and are logged; error codes are kebab-case as PLAN §5 writes them (the older checkout route uses snake_case)

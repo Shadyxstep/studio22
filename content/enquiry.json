@@ -96,6 +96,15 @@
     "alert": {
       "subject": "New enquiry: {name} ({interest})",
       "intro": "A new enquiry just came in through the website.",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "interest": "Interested in",
+        "package": "Package",
+        "source": "Came from",
+        "message": "Message"
+      },
       "replySent": "This reply went out automatically:",
       "replyFailed": "The automatic reply failed to send, so please reply to them yourself.",
       "actionsIntro": "When you know how it went, click one:",

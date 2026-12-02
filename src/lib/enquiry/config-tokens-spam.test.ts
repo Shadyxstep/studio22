@@ -2,19 +2,10 @@ import { describe, expect, test } from "vitest";
 import { enquiriesConfigured, getEnquiryConfig, NotConfiguredError } from "./config";
 import { hashIp, isBot, isRateLimited, MIN_FILL_MS, RATE_LIMIT_MAX } from "./spam";
 import { addDays, dublinDate, dublinMidnight, dublinParts } from "./time";
+import { TEST_ENV } from "./testing";
 import { signToken, TOKEN_TTL_MS, verifyToken } from "./tokens";
 
-/* Placeholder values only; nothing here is a real credential. */
-const FULL_ENV = {
-  DATABASE_URL: "postgres://user:pass@localhost/test",
-  RESEND_API_KEY: "re_test_placeholder",
-  ENQUIRY_FROM: "Studio 22 <admin@example.com>",
-  ENQUIRY_REPLY_TO: "admin@example.com",
-  ENQUIRY_OWNER_ALERT_TO: "owner@example.com",
-  ENQUIRY_REPORT_CC: "report@example.com",
-  ENQUIRY_SIGNING_SECRET: "test-secret-test-secret-test-secret-0123",
-  CRON_SECRET: "cron-test-secret",
-};
+const FULL_ENV = TEST_ENV;
 const SECRET = FULL_ENV.ENQUIRY_SIGNING_SECRET;
 
 describe("config", () => {

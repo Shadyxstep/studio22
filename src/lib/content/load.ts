@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { z } from "zod";
 import {
+  EnquiryContentSchema,
   FaqsFileSchema,
   GiftVouchersSchema,
   PackagesSchema,
@@ -9,6 +10,7 @@ import {
   SiteSchema,
   TestimonialsFileSchema,
   V2HomeSchema,
+  type EnquiryContent,
   type Faq,
   type GiftVouchers,
   type Package,
@@ -100,6 +102,11 @@ export function loadV2Home(): V2Home {
 /** Gift vouchers: the /gift-vouchers page, the homepage section and the pill. */
 export function loadGiftVouchers(): GiftVouchers {
   return parseContent(GiftVouchersSchema, readJson("gift-vouchers.json"), "gift-vouchers.json");
+}
+
+/** Enquiry form labels, email copy and action pages (content/enquiry.json). */
+export function loadEnquiryContent(): EnquiryContent {
+  return parseContent(EnquiryContentSchema, readJson("enquiry.json"), "enquiry.json");
 }
 
 export function loadPage(name: PageName): Page {

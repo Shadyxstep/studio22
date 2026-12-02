@@ -518,9 +518,98 @@ export const GiftVouchersSchema = z.object({
   pill: z.object({ label: PriceTemplate, button: Text }),
 });
 
+/* ---------- enquiry system (content/enquiry.json, Milestone 5) ---------- */
+
+/** What the visitor asked about; picks the instant-reply template. */
+export const INTERESTS = ["gym-trial", "reformer-intro", "golf", "membership", "other"] as const;
+/** Which entry point the enquiry came from. */
+export const ENQUIRY_SOURCES = ["signup-flow", "visit", "contact", "get-started"] as const;
+/** Signed-link actions: the first three are the owner's, unsubscribe is the visitor's. */
+export const ENQUIRY_ACTIONS = ["booked", "not-interested", "pause", "unsubscribe"] as const;
+export type Interest = (typeof INTERESTS)[number];
+export type EnquirySource = (typeof ENQUIRY_SOURCES)[number];
+export type EnquiryAction = (typeof ENQUIRY_ACTIONS)[number];
+
+const OWNER_ACTIONS = ["booked", "not-interested", "pause"] as const;
+/** "{name}" in confirm/done is the enquirer's first name. */
+const ActionPage = z.object({ confirm: Text, button: Text, done: Text });
+
+export const EnquiryContentSchema = z.object({
+  _meta: z.object({ draft: z.boolean(), note: z.string().optional() }),
+  form: z.object({
+    openLabel: Text,
+    closeLabel: Text,
+    nameLabel: Text,
+    emailLabel: Text,
+    phoneLabel: Text,
+    interestLabel: Text,
+    interests: z.record(z.enum(INTERESTS), Text),
+    messageLabel: Text,
+    submitLabel: Text,
+    submittingLabel: Text,
+    privacyNote: Text,
+    errors: z.object({ name: Text, email: Text, message: Text }),
+    success: z.object({ heading: Text, body: Text }),
+    failure: z.object({ heading: Text, body: Text, rateLimited: Text, whatsappLabel: Text }),
+  }),
+  emails: z.object({
+    common: z.object({
+      greeting: Text.refine((s) => s.includes("{firstName}"), "must contain {firstName}"),
+      buyLabel: Text,
+      callLine: Text,
+      whatsappLine: Text,
+      replyLine: Text,
+      signoff: Text,
+      unsubscribeLine: Text,
+    }),
+    /** One instant reply per interest; packageIds must exist in packages.json (content test). */
+    replies: z.record(
+      z.enum(INTERESTS),
+      z.object({ subject: Text, intro: Text, packageIds: z.array(Text).min(1).max(3) }),
+    ),
+    followup1: z.object({ body: Text }),
+    followup2: z.object({ body: Text }),
+    alert: z.object({
+      subject: Text,
+      intro: Text,
+      replySent: Text,
+      replyFailed: Text,
+      actionsIntro: Text,
+      actions: z.record(z.enum(OWNER_ACTIONS), Text),
+    }),
+    digest: z.object({
+      subject: Text,
+      newHeading: Text,
+      openHeading: Text,
+      followedUpHeading: Text,
+      callHeading: Text,
+      none: Text,
+    }),
+    weekly: z.object({
+      subject: Text,
+      totalLabel: Text,
+      medianLabel: Text,
+      bookedLabel: Text,
+      byInterestHeading: Text,
+      bySourceHeading: Text,
+      noData: Text,
+      sources: z.record(z.enum(ENQUIRY_SOURCES), Text),
+    }),
+  }),
+  /** Confirm and result pages for the signed action links. */
+  actions: z.object({
+    booked: ActionPage,
+    "not-interested": ActionPage,
+    pause: ActionPage,
+    unsubscribe: ActionPage,
+    invalid: z.object({ heading: Text, body: Text }),
+  }),
+});
+
 /* ---------- inferred types ---------- */
 
 export type GiftVouchers = z.infer<typeof GiftVouchersSchema>;
+export type EnquiryContent = z.infer<typeof EnquiryContentSchema>;
 
 export type V2Home = z.infer<typeof V2HomeSchema>;
 export type V2ImageType = z.infer<typeof V2Image>;

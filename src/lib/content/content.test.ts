@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { describe, expect, test } from "vitest";
 import {
+  loadEnquiryContent,
   loadFaqs,
   loadPackages,
   loadPage,
@@ -176,5 +177,24 @@ describe("v2-home.json (V2 homepage content)", () => {
       "Recovery & Relaxation",
     ]);
     expect(v2.offering.cards[3].image.src).toBe("/images/sauna.jpg");
+  });
+});
+
+describe("enquiry.json (Milestone 5 enquiry system)", () => {
+  const enquiry = loadEnquiryContent();
+  const ids = new Set(loadPackages().map((p) => p.id));
+
+  test("parses and is still marked as draft copy pending owner sign-off", () => {
+    expect(enquiry._meta.draft).toBe(true);
+  });
+
+  test("every instant-reply package exists in packages.json", () => {
+    for (const [interest, reply] of Object.entries(enquiry.emails.replies)) {
+      for (const id of reply.packageIds) expect(ids.has(id), `${interest} → ${id}`).toBe(true);
+    }
+  });
+
+  test("no em dashes in email copy (PLAN §7)", () => {
+    expect(JSON.stringify(enquiry.emails)).not.toContain("—");
   });
 });

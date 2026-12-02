@@ -1,0 +1,158 @@
+{
+  "_meta": {
+    "draft": true,
+    "note": "Draft copy written by Claude Code for Milestone 5 (PLAN §2.6). The owner signs off every string before launch (T5.9), then sets draft to false."
+  },
+  "form": {
+    "openLabel": "Send us a message",
+    "closeLabel": "Close",
+    "nameLabel": "Your name",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone (optional)",
+    "interestLabel": "What are you interested in?",
+    "interests": {
+      "gym-trial": "Trying the gym",
+      "reformer-intro": "Reformer Pilates",
+      "golf": "Golf and Trackman",
+      "membership": "A membership",
+      "other": "Something else"
+    },
+    "messageLabel": "Anything you'd like us to know? (optional)",
+    "submitLabel": "Send",
+    "submittingLabel": "Sending…",
+    "privacyNote": "We only use your details to reply to this enquiry.",
+    "errors": {
+      "name": "Please add your name.",
+      "email": "Please check your email address.",
+      "message": "Please keep your message under 1000 characters."
+    },
+    "success": {
+      "heading": "Thanks, we've got it.",
+      "body": "A reply is on its way to your inbox now. If you can't see it in a few minutes, check your spam folder."
+    },
+    "failure": {
+      "heading": "Sorry, that didn't send.",
+      "body": "You can email or WhatsApp us directly instead.",
+      "rateLimited": "You've sent a few messages already. Please email or WhatsApp us directly instead.",
+      "whatsappLabel": "WhatsApp us"
+    }
+  },
+  "emails": {
+    "common": {
+      "greeting": "Hi {firstName},",
+      "buyLabel": "Buy online",
+      "callLine": "Prefer a chat first? Book a free discovery call:",
+      "whatsappLine": "Or message us on WhatsApp:",
+      "replyLine": "Or just reply to this email and one of the team will get back to you.",
+      "signoff": "The Studio 22 team",
+      "unsubscribeLine": "Don't want any more emails about this enquiry? Unsubscribe:"
+    },
+    "replies": {
+      "gym-trial": {
+        "subject": "Your Studio 22 gym trial",
+        "intro": "Thanks for getting in touch about training with us. The easiest way to start is our trial, and most people move on to unlimited classes after it:",
+        "packageIds": [
+          "strength-trial",
+          "unlimited-gym"
+        ]
+      },
+      "reformer-intro": {
+        "subject": "Reformer Pilates at Studio 22",
+        "intro": "Thanks for getting in touch about Reformer Pilates. No experience needed, we coach you through every movement. Here is where most people start:",
+        "packageIds": [
+          "reformer-intro-5",
+          "pilates-membership"
+        ]
+      },
+      "golf": {
+        "subject": "Golf and Trackman at Studio 22",
+        "intro": "Thanks for getting in touch about golf. These are our TrackMan simulator memberships, both with sauna access:",
+        "packageIds": [
+          "trackman-unlimited",
+          "trackman-strength"
+        ]
+      },
+      "membership": {
+        "subject": "Your Studio 22 membership",
+        "intro": "Thanks for getting in touch about joining. This is our Complete Studio Package:",
+        "packageIds": [
+          "complete-studio"
+        ]
+      },
+      "other": {
+        "subject": "Thanks for contacting Studio 22",
+        "intro": "Thanks for getting in touch. We've got your message and one of the team will reply personally. In the meantime, here is our most popular option:",
+        "packageIds": [
+          "complete-studio"
+        ]
+      }
+    },
+    "followup1": {
+      "body": "Just checking in. Did you get a chance to look at the options we sent? If anything is unclear, reply here and we'll help."
+    },
+    "followup2": {
+      "body": "This is our last email about your enquiry, so we don't fill your inbox. If you'd like to talk it through, a quick call is the easiest way. We'd love to see you in the studio."
+    },
+    "alert": {
+      "subject": "New enquiry: {name} ({interest})",
+      "intro": "A new enquiry just came in through the website.",
+      "replySent": "This reply went out automatically:",
+      "replyFailed": "The automatic reply failed to send, so please reply to them yourself.",
+      "actionsIntro": "When you know how it went, click one:",
+      "actions": {
+        "booked": "Booked",
+        "not-interested": "Not interested",
+        "pause": "Pause follow-ups"
+      }
+    },
+    "digest": {
+      "subject": "Studio 22 enquiries for {date}",
+      "newHeading": "New enquiries yesterday",
+      "openHeading": "Still open",
+      "followedUpHeading": "Followed up yesterday",
+      "callHeading": "Worth a phone call (no answer after both follow-ups)",
+      "none": "None"
+    },
+    "weekly": {
+      "subject": "Studio 22 enquiries: week ending {date}",
+      "totalLabel": "Enquiries",
+      "medianLabel": "Median time to first reply",
+      "bookedLabel": "Marked booked",
+      "byInterestHeading": "By interest",
+      "bySourceHeading": "By source",
+      "noData": "No replies sent",
+      "sources": {
+        "signup-flow": "Sign-up flow",
+        "visit": "Homepage",
+        "contact": "Contact page",
+        "get-started": "Get started page"
+      }
+    }
+  },
+  "actions": {
+    "booked": {
+      "confirm": "Mark {name} as booked?",
+      "button": "Yes, mark as booked",
+      "done": "{name} is marked as booked. No more follow-ups will go out."
+    },
+    "not-interested": {
+      "confirm": "Mark {name} as not interested?",
+      "button": "Yes, mark as not interested",
+      "done": "{name} is marked as not interested. No more follow-ups will go out."
+    },
+    "pause": {
+      "confirm": "Pause follow-ups for {name}?",
+      "button": "Yes, pause follow-ups",
+      "done": "Follow-ups for {name} are paused."
+    },
+    "unsubscribe": {
+      "confirm": "Stop emails about your Studio 22 enquiry?",
+      "button": "Unsubscribe",
+      "done": "You're unsubscribed. You won't get any more emails about this enquiry."
+    },
+    "invalid": {
+      "heading": "This link has expired",
+      "body": "The link is no longer valid. If you need help, reply to any of our emails."
+    }
+  }
+}

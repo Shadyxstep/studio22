@@ -272,3 +272,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: none
 - Follow-ups (not built): none
 - Decisions made where SPEC was silent: docs/source-text and docs/content-inventory.md still read A96 RX61 because they are a record of the old WordPress site, not served content
+
+## 2026-12-02 · T5.1 — Enquiry content + schemas — APPROVED
+- Plan: draft enquiry copy in content/enquiry.json, EnquiryContentSchema + loader, EnquiryInput zod schema built against the package catalog.
+- Changes: content/enquiry.json (new), src/lib/content/schema.ts (INTERESTS, ENQUIRY_SOURCES, ENQUIRY_ACTIONS, EnquiryContentSchema), src/lib/content/load.ts (loadEnquiryContent), src/lib/enquiry/schema.ts + schema.test.ts (new), src/lib/content/content.test.ts
+- Gates: typecheck ✓ · lint ✓ · test ✓ (137 passing)
+- Critic issues found → resolved: first-draft golf and membership intros made claims the catalog doesn't support ("open to members", "most members choose") → rewritten to state only catalog facts; a type cast over Object.fromEntries for the action pages → four explicit keys
+- Follow-ups (not built): none
+- Decisions made where SPEC was silent: all form, email, digest, report and action-page copy is new draft copy by Claude Code, flagged `_meta.draft: true` for owner sign-off at T5.9 (PLAN §2.6); reply packages per interest follow PLAN §7, with golf → trackman-unlimited + trackman-strength and "other" → complete-studio; packageId is validated against the live catalog by building the schema from loadPackages(); no privacy page exists, so the form shows a one-line privacy note with no link (owner to confirm wording)

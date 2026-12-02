@@ -67,7 +67,7 @@ Read docs/enquiry-system/PLAN.md before any task in this milestone. Its §2 amen
 provider, `@neondatabase/serverless`, network calls from enquiry routes only). Tests still make zero network calls. No feature flag:
 built on branch `feature/enquiry-system`, and merging it to `main` is the launch (PLAN §2.4).
 
-- [ ] **T5.1 Enquiry content + schemas** (PLAN §5, §7, §10)
+- [x] **T5.1 Enquiry content + schemas** (PLAN §5, §7, §10)
 - [ ] **T5.2 Config, tokens, spam rules** (PLAN §5, §8)
 - [ ] **T5.3 Store + mailer interfaces, schema.sql, Neon dependency** (PLAN §3, §4, §5)
 - [ ] **T5.4 Templates, submit service, POST /api/enquiry** (PLAN §5, §7)

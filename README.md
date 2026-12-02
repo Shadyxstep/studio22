@@ -77,7 +77,6 @@ At payments activation only (SPEC §10):
 Enquiry system launch (Milestone 5, T5.9; full checklist in `docs/enquiry-system/PLAN.md` §11).
 No feature flag: merging `feature/enquiry-system` to `main` is the launch, so do these first:
 
-- [ ] Baseline speed test logged in `docs/enquiry-system/BASELINE.md`
 - [ ] Owner signs off every string in `content/enquiry.json`, then sets `_meta.draft` to `false`
 - [ ] Owner confirms the privacy line under the form (no privacy page exists yet)
 - [ ] Neon Postgres on project `studio22` (Vercel Marketplace) + run `docs/enquiry-system/schema.sql`

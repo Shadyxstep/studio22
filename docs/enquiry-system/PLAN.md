@@ -15,7 +15,7 @@ is manual. Milestone 5 replaces the `mailto:` paths with a real form backed by a
 
 | Metric | Baseline (measure before launch) | Target after 30 days |
 | --- | --- | --- |
-| Time to first reply to a website enquiry | Speed test sent to admin@studio-22.ie, logged in docs/enquiry-system/BASELINE.md | under 1 minute (auto) |
+| Time to first reply to a website enquiry | not measured (dropped by Leo, 2 Dec 2026) | under 1 minute (auto) |
 | Enquiries recorded | 0 (mailto leaves no record) | 100% of form submissions |
 | Enquiries followed up if quiet | 0 | 100% (day 2 and day 5) |
 | Trials or packages booked from enquiries | unknown | counted via owner's one-click "Booked" link |
@@ -196,7 +196,7 @@ Each task follows the CLAUDE.md loop. Gates: `pnpm typecheck && pnpm lint && pnp
 ## 11. Launch checklist (Leo + owner)
 
 1. Confirm which branch is production (repo has `main`, `v3-live`, `feature/v2-platform`); build Milestone 5 on that branch.
-2. Baseline: send a speed-test enquiry to admin@studio-22.ie before launch; record send and reply times in BASELINE.md.
+2. ~~Baseline speed test~~ dropped by Leo (2 Dec 2026): the launch test is of the new system's functionality, not the old reply time.
 3. Owner signs off every string in `content/enquiry.json`; flip `_meta.draft` to false.
 4. Vercel → Storage → add Neon Postgres to project `studio22`; run `docs/enquiry-system/schema.sql` in the Neon console.
 5. Resend: add domain `studio-22.ie`, add its DNS records (DKIM CNAME/TXT, return-path MX/SPF). **Merge** SPF with the existing mail

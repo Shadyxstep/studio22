@@ -342,3 +342,6 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Gates at the boundary: typecheck ✓ · lint ✓ · test ✓ (265 passing, up from 124) · `pnpm build` ✓ from a clean .next with an empty .env
 - Rendered check (next start, Playwright): form open on the homepage Visit section at 1440px and 390px and on /contact; submitting with no env shows the 501 error state with email + WhatsApp links, as intended until launch.
 - Stopped before T5.9 (launch). Merging this branch to `main` is the launch, so the README "Enquiry system launch" checklist comes first: baseline test, owner copy sign-off, Neon + schema.sql, Resend domain (merge SPF), eight env vars, preview smoke test.
+
+## 2026-12-02 · Owner-directed — drop the baseline speed test
+- Leo: the launch test is of the new system's functionality, not the studio's current reply time. Removed docs/enquiry-system/BASELINE.md and its README step; PLAN §1 and §11 note the change. The weekly report's reply-time numbers are unchanged.

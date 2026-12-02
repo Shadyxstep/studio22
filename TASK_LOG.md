@@ -288,3 +288,11 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: a client-side render timestamp compared with the server clock would silently drop real visitors whose clock runs fast → `t` is now the time the form was open, measured on the device
 - Follow-ups (not built): none
 - Decisions made where SPEC was silent: no `STUDIO22_ENQUIRIES` flag (Leo, 2 Dec, cut-over rule; PLAN §2.4 amended): configured = all eight PLAN §8 vars present, signing secret ≥32 chars; ENQUIRY_REPORT_CC is required rather than optional; the IP hash salt is the Dublin date plus the signing secret; tokens carry exp in ms and use `payload.signature` base64url
+
+## 2026-12-02 · T5.3 — Store + mailer interfaces, schema.sql, Neon dependency — APPROVED
+- Plan: LeadStore (memory + Neon Postgres) and Mailer (fake + Resend over fetch) behind interfaces, SQL schema for launch.
+- Changes: src/lib/enquiry/store.ts, src/lib/enquiry/mailer.ts, src/lib/enquiry/store-mailer.test.ts (new), docs/enquiry-system/schema.sql (new), package.json + pnpm-lock.yaml (@neondatabase/serverless 1.2.2, approved in PLAN §2.2)
+- Gates: typecheck ✓ · lint ✓ · test ✓ (170 passing)
+- Critic issues found → resolved: MemoryLeadStore.claimJob dropped the `at` argument the interface passes → now records it
+- Follow-ups (not built): none
+- Decisions made where SPEC was silent: follow-up idempotency is an atomic `update … where followupN_at is null and status = 'open' returning id` claim, so two overlapping cron runs can't both send; added an `enquiry_jobs` table (PLAN §4 amended) as the once-only guard for digest and weekly report; added a status check constraint and an (ip_hash, created_at) index for the rate-limit query; ResendMailer takes an injectable fetch, so its request shape is unit-tested with no network

@@ -69,7 +69,7 @@ built on branch `feature/enquiry-system`, and merging it to `main` is the launch
 
 - [x] **T5.1 Enquiry content + schemas** (PLAN §5, §7, §10)
 - [x] **T5.2 Config, tokens, spam rules** (PLAN §5, §8)
-- [ ] **T5.3 Store + mailer interfaces, schema.sql, Neon dependency** (PLAN §3, §4, §5)
+- [x] **T5.3 Store + mailer interfaces, schema.sql, Neon dependency** (PLAN §3, §4, §5)
 - [ ] **T5.4 Templates, submit service, POST /api/enquiry** (PLAN §5, §7)
 - [ ] **T5.5 Signed action links** (PLAN §5)
 - [ ] **T5.6 EnquiryForm + wiring into the three mailto entry points** (PLAN §6)

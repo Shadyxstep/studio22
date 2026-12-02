@@ -336,3 +336,9 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Critic issues found → resolved: the Milestone 5 HUMAN TODOs (owner inbox, Resend domain, privacy wording, copy sign-off) were not yet in README "Before launch" as SPEC §14 requires → added
 - Follow-ups (not built): none
 - Decisions made where SPEC was silent: window boundaries are [from, to) and tested at both edges; the median excludes leads whose instant reply failed (they have no reply time) rather than counting them as infinite; BASELINE.md also has an optional WhatsApp/Instagram row for context
+
+## 2026-12-02 · Milestone 5 summary — Enquiry system (T5.1–T5.8 APPROVED, T5.9 human-led)
+- Built on branch `feature/enquiry-system` (not pushed): enquiry form replacing the three mailto entry points, POST /api/enquiry (zod, honeypot, 3s fill time, 5/hour/IP), instant per-interest reply + owner alert via Resend, signed action links with a confirm step, 15-minute Vercel cron for day-2/day-5 follow-ups, 08:30 owner digest, Monday report to owner + Leo, 12-month purge.
+- Gates at the boundary: typecheck ✓ · lint ✓ · test ✓ (265 passing, up from 124) · `pnpm build` ✓ from a clean .next with an empty .env
+- Rendered check (next start, Playwright): form open on the homepage Visit section at 1440px and 390px and on /contact; submitting with no env shows the 501 error state with email + WhatsApp links, as intended until launch.
+- Stopped before T5.9 (launch). Merging this branch to `main` is the launch, so the README "Enquiry system launch" checklist comes first: baseline test, owner copy sign-off, Neon + schema.sql, Resend domain (merge SPF), eight env vars, preview smoke test.

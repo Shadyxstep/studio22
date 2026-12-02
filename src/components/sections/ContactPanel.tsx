@@ -1,8 +1,8 @@
 import { Reveal } from "@/components/motion";
 import { Button } from "@/components/ui/Button";
-import { buildMailto } from "@/lib/mailto";
 import type { Globals } from "@/lib/content/load";
 import type { Section } from "@/lib/content/schema";
+import { EnquiryDisclosure } from "./EnquiryDisclosure";
 
 type Props = {
   section: Extract<Section, { type: "contactPanel" }>;
@@ -11,7 +11,6 @@ type Props = {
 
 export function ContactPanel({ section, globals }: Props) {
   const { contact, links, reviewCta } = globals.site;
-  const mailto = buildMailto(contact.email, contact.mailtoSubject);
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
@@ -42,12 +41,17 @@ export function ContactPanel({ section, globals }: Props) {
             </a>
           </li>
           <li className="border-b border-line py-6">
-            <a
-              href={mailto}
-              className="font-display text-xl text-bone transition-colors duration-300 hover:text-sage"
-            >
-              {contact.email}
-            </a>
+            <EnquiryDisclosure
+              content={globals.enquiry.form}
+              source="contact"
+              fallback={{
+                email: contact.email,
+                mailtoSubject: contact.mailtoSubject,
+                whatsapp: links.whatsapp,
+              }}
+              buttonClassName="font-display text-xl text-bone transition-colors duration-300 hover:text-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+              panelClassName="pt-6"
+            />
           </li>
           <li className="border-b border-line py-6">
             <a

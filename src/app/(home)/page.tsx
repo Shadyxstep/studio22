@@ -64,7 +64,7 @@ export default function V2HomePage() {
       <Packages n={5} content={v2.packages} packages={packages} more={more} site={site} />
       <GiftVouchers n={6} content={gift} />
       <Reviews n={7} content={v2.reviews} reviews={reviews} site={site} />
-      <Visit n={8} content={v2.visit} site={site} />
+      <Visit n={8} content={v2.visit} site={site} enquiry={globals.enquiry} />
       {V2_CONFIG.stickyPill.enabled && <StickyPill {...pill} />}
     </main>
   );

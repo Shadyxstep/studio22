@@ -1,11 +1,21 @@
-import type { Site, V2Home } from "@/lib/content/schema";
-import { buildMailto } from "@/lib/mailto";
+import { EnquiryDisclosure } from "@/components/sections/EnquiryDisclosure";
+import type { EnquiryContent, Site, V2Home } from "@/lib/content/schema";
 import { formatPhone, shortAddress, telHref } from "../_lib/contact";
 import { cta } from "../_lib/track";
 import { Label } from "./Label";
 import { Reveal } from "./Reveal";
 
-export function Visit({ n, content, site }: { n: number; content: V2Home["visit"]; site: Site }) {
+export function Visit({
+  n,
+  content,
+  site,
+  enquiry,
+}: {
+  n: number;
+  content: V2Home["visit"];
+  site: Site;
+  enquiry: EnquiryContent;
+}) {
   const { contact } = site;
   return (
     <section id="visit" className="v2-section v2-visit" aria-labelledby="v2-visit-title" data-v2-visit>
@@ -33,12 +43,21 @@ export function Visit({ n, content, site }: { n: number; content: V2Home["visit"
             <a href={telHref(contact.phone)} {...cta("call", "visit")}>
               {formatPhone(contact.phone)}
             </a>
-            <a href={buildMailto(contact.email, contact.mailtoSubject)} {...cta("email", "visit")}>
-              {contact.email}
-            </a>
             <a href={site.links.whatsapp} {...cta("whatsapp", "visit")}>
               {content.whatsappLabel}
             </a>
+            <EnquiryDisclosure
+              content={enquiry.form}
+              source="visit"
+              fallback={{
+                email: contact.email,
+                mailtoSubject: contact.mailtoSubject,
+                whatsapp: site.links.whatsapp,
+              }}
+              buttonClassName="v2-vinfo__open"
+              panelClassName="v2-vinfo__form"
+              buttonAttrs={cta("email", "visit")}
+            />
           </div>
           <div>
             <h3>{content.followHeading}</h3>

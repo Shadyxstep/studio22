@@ -38,8 +38,6 @@
   },
   "signup": {
     "intro": "If you are ready to get started, choose from one of our packages below.",
-    "nameLabel": "Your Name",
-    "phoneLabel": "Your Phone",
     "submitLabel": "Sign Up"
   },
   "checkout": {

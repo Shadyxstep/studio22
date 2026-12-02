@@ -2409,3 +2409,40 @@ html.lenis body {
     transform: translate(-50%, 0);
   }
 }
+
+/* ---------- enquiry form in the light Visit section (Milestone 5) ----------
+ * The form is built on the six Tailwind tokens; this section is light, so it
+ * gets the light-theme token values (same swap as html[data-theme="light"]). */
+.v2-visit {
+  --color-ink: #f2f0eb;
+  --color-slate: #e6e3db;
+  --color-bone: #1a1816;
+  --color-sage: #66614a;
+  --color-line: #d9d5cc;
+  --color-mid: #6b675f;
+}
+.v2-vinfo__open {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease);
+}
+.v2-vinfo__open:hover {
+  border-color: var(--bg);
+}
+.v2-vinfo__form {
+  padding-top: 12px;
+}
+.v2-vinfo__form a {
+  min-height: 0;
+}

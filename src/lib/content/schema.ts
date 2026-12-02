@@ -233,8 +233,6 @@ export const SiteSchema = z.object({
   }),
   signup: z.object({
     intro: z.string().min(1),
-    nameLabel: z.string().min(1),
-    phoneLabel: z.string().min(1),
     submitLabel: z.string().min(1),
   }),
   checkout: z.object({

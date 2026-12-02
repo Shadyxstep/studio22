@@ -116,6 +116,7 @@ export function loadPage(name: PageName): Page {
 
 export type Globals = {
   site: Site;
+  enquiry: EnquiryContent;
   packages: Package[];
   testimonials: Testimonial[];
   faqs: Faq[];
@@ -125,6 +126,7 @@ export type Globals = {
 export function loadGlobals(): Globals {
   return {
     site: loadSite(),
+    enquiry: loadEnquiryContent(),
     packages: loadPackages(),
     testimonials: loadTestimonials(),
     faqs: loadFaqs(),

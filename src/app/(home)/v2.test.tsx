@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { loadFaqs, loadGiftVouchers, loadPackages, loadSite, loadTestimonials, loadV2Home } from "@/lib/content/load";
+import { loadEnquiryContent, loadFaqs, loadGiftVouchers, loadPackages, loadSite, loadTestimonials, loadV2Home } from "@/lib/content/load";
 import V2HomePage from "./page";
 import { Reveal } from "./_components/Reveal";
 import { V2Footer, footerLinks } from "./_components/V2Footer";
@@ -109,9 +109,13 @@ test("reviews: all five Google reviews, word for word", () => {
   expect(new Set(quotes)).toEqual(new Set(loadTestimonials().map((t) => t.quote)));
 });
 
-test("visit: discovery call, phone, email and the existing WhatsApp link", () => {
+test("visit: discovery call, phone, enquiry form button and the existing WhatsApp link", () => {
   const { container } = render(<V2HomePage />);
   const visit = container.querySelector("#visit") as HTMLElement;
+  const email = visit.querySelector('[data-cta-id="email"]') as HTMLElement;
+  expect(email.tagName).toBe("BUTTON");
+  expect(email.textContent).toBe(loadEnquiryContent().form.openLabel);
+  expect(visit.querySelector('a[href^="mailto:"]')).toBeNull();
   expect(visit.querySelector('[data-cta-id="whatsapp"]')?.getAttribute("href")).toBe(site.links.whatsapp);
   expect(visit.querySelector('[data-cta-id="book_discovery_call"]')?.getAttribute("href")).toBe(site.links.booking);
   expect(visit.querySelector('[data-cta-id="call"]')?.textContent).toBe(formatPhone(site.contact.phone));

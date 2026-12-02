@@ -1,9 +1,8 @@
 import { expect, test, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import FaqsPage from "./faqs/page";
 import ContactPage from "./contact/page";
-import { loadFaqs, loadSite } from "@/lib/content/load";
-import { buildMailto } from "@/lib/mailto";
+import { loadEnquiryContent, loadFaqs, loadSite } from "@/lib/content/load";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -23,16 +22,19 @@ test("faqs renders the accordion, or the contact-email empty state while faqs.js
   }
 });
 
-test("contact renders tel, mailto, map address and review CTA from site.json", () => {
-  render(<ContactPage />);
+test("contact renders tel, the enquiry form button, map address and review CTA from content", () => {
+  const { container } = render(<ContactPage />);
 
   const tel = screen.getByRole("link", { name: site.contact.phone });
   expect(tel.getAttribute("href")).toBe(`tel:${site.contact.phone}`);
 
-  const mail = screen.getByRole("link", { name: site.contact.email });
-  expect(mail.getAttribute("href")).toBe(
-    buildMailto(site.contact.email, site.contact.mailtoSubject),
-  );
+  const form = loadEnquiryContent().form;
+  expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+  const open = screen.getByRole("button", { name: form.openLabel });
+  expect(open.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(open);
+  expect(open.getAttribute("aria-expanded")).toBe("true");
+  expect(screen.getByLabelText(form.nameLabel)).toBe(document.activeElement);
 
   const map = screen.getByRole("link", { name: site.contact.address });
   expect(map.getAttribute("href")).toBe(site.links.map);

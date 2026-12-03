@@ -75,15 +75,17 @@ At payments activation only (SPEC §10):
       (TODO documented in `src/app/api/webhooks/stripe/route.ts`)
 
 Enquiry system launch (Milestone 5, T5.9; full checklist in `docs/enquiry-system/PLAN.md` §11).
-No feature flag: merging `feature/enquiry-system` to `main` is the launch, so do these first:
+**Launched 2 Dec 2026** (merged to `main` at `756922f` on Leo's go-ahead, with the copy still in draft).
+Live test: one enquiry through studio-22.ie got its reply from `admin@studio-22.ie` in about a second
+(delivered, per Resend), the owner alert and the 08:30 digest were delivered, and the 15-minute cron answers 200.
 
 - [ ] Owner signs off every string in `content/enquiry.json`, then sets `_meta.draft` to `false`
 - [ ] Owner confirms the privacy line under the form (no privacy page exists yet)
-- [ ] Neon Postgres on project `studio22` (Vercel Marketplace) + run `docs/enquiry-system/schema.sql`
-- [ ] Resend: verify `studio-22.ie`, add its DKIM/return-path records, and **merge** SPF with
+- [x] Neon Postgres on project `studio22` (Vercel Marketplace) + run `docs/enquiry-system/schema.sql`
+- [x] Resend: verify `studio-22.ie`, add its DKIM/return-path records, and **merge** SPF with
       Google Workspace's include (replacing it breaks the owner's mail)
-- [ ] Vercel env (Production + Preview): `DATABASE_URL`, `RESEND_API_KEY`, `ENQUIRY_FROM`,
+- [x] Vercel env (Production + Preview): `DATABASE_URL`, `RESEND_API_KEY`, `ENQUIRY_FROM`,
       `ENQUIRY_REPLY_TO`, `ENQUIRY_OWNER_ALERT_TO` (owner's inbox), `ENQUIRY_REPORT_CC`,
       `ENQUIRY_SIGNING_SECRET` (`openssl rand -hex 32`), `CRON_SECRET`
-- [ ] Smoke test on the branch preview: each interest, owner alert, action links, unsubscribe,
+- [x] Smoke test on the branch preview: each interest, owner alert, action links, unsubscribe,
       cron route called by hand with the secret

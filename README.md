@@ -75,12 +75,12 @@ At payments activation only (SPEC §10):
       (TODO documented in `src/app/api/webhooks/stripe/route.ts`)
 
 Enquiry system launch (Milestone 5, T5.9; full checklist in `docs/enquiry-system/PLAN.md` §11).
-**Launched 2 Dec 2026** (merged to `main` at `756922f` on Leo's go-ahead, with the copy still in draft).
+**Launched 2 Dec 2026** (merged to `main` at `756922f` on Leo's go-ahead; the owner approved the copy on 4 Dec).
 Live test: one enquiry through studio-22.ie got its reply from `admin@studio-22.ie` in about a second
 (delivered, per Resend), the owner alert and the 08:30 digest were delivered, and the 15-minute cron answers 200.
 
-- [ ] Owner signs off every string in `content/enquiry.json`, then sets `_meta.draft` to `false`
-- [ ] Owner confirms the privacy line under the form (no privacy page exists yet)
+- [x] Owner signs off every string in `content/enquiry.json`, then sets `_meta.draft` to `false` (approved 4 Dec 2026)
+- [x] Owner confirms the privacy line under the form (no privacy page exists yet; approved with the rest of the copy, 4 Dec 2026)
 - [x] Neon Postgres on project `studio22` (Vercel Marketplace) + run `docs/enquiry-system/schema.sql`
 - [x] Resend: verify `studio-22.ie`, add its DKIM/return-path records, and **merge** SPF with
       Google Workspace's include (replacing it breaks the owner's mail)

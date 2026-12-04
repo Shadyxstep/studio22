@@ -75,7 +75,7 @@ built on branch `feature/enquiry-system`, and merging it to `main` is the launch
 - [x] **T5.6 EnquiryForm + wiring into the three mailto entry points** (PLAN §6)
 - [x] **T5.7 Follow-ups, digest, weekly report, purge, cron route, vercel.json** (PLAN §3, §5, §7)
 - [x] **T5.8 Metrics + baseline doc** (PLAN §1, §10)
-- [x] **T5.9 Launch** — live on studio-22.ie since 2 Dec 2026 (merged on Leo's go-ahead). Still open: owner sign-off of the draft copy in `content/enquiry.json`.
+- [x] **T5.9 Launch** — live on studio-22.ie since 2 Dec 2026 (merged on Leo's go-ahead). Owner approved the copy on 4 Dec 2026.
 
 Acceptance criteria for each task: PLAN §10.
 

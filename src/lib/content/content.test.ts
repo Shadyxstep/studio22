@@ -184,8 +184,8 @@ describe("enquiry.json (Milestone 5 enquiry system)", () => {
   const enquiry = loadEnquiryContent();
   const ids = new Set(loadPackages().map((p) => p.id));
 
-  test("parses and is still marked as draft copy pending owner sign-off", () => {
-    expect(enquiry._meta.draft).toBe(true);
+  test("parses and is marked as signed off by the owner", () => {
+    expect(enquiry._meta.draft).toBe(false);
   });
 
   test("every instant-reply package exists in packages.json", () => {

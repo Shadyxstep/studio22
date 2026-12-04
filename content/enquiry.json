@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "draft": true,
-    "note": "Draft copy written by Claude Code for Milestone 5 (PLAN §2.6). The owner signs off every string before launch (T5.9), then sets draft to false."
+    "draft": false,
+    "note": "Copy written by Claude Code for Milestone 5 (PLAN §2.6). The owner approved it on 4 Dec 2026 (confirmed by Leo)."
   },
   "form": {
     "openLabel": "Send us a message",

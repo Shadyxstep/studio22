@@ -368,3 +368,9 @@ Repo initialised with SPEC.md, ROADMAP.md, CLAUDE.md, TASK_LOG.md. No code exist
 - Live test: /contact on studio-22.ie shows the form; one labelled test enquiry (POST /api/enquiry, 200 in 1.4s) stored the lead, sent the instant reply from `Studio 22 <admin@studio-22.ie>` and the owner alert within a second. Resend shows the reply, the alert and the 08:30 digest as delivered. The cron route answers 200 in the production request log.
 - Not done: the copy is still `_meta.draft: true` (launched with the draft wording on Leo's call; the owner has the sign-off PDF). The 8 branch-scoped preview env vars are still in Vercel.
 - Found: the preview and production share one database, so an enquiry sent through the preview (one exists, from 2 Dec 03:22 UTC) is picked up by the production cron and digest.
+
+## 2026-12-04 · T5.9 follow-up — owner approved the enquiry copy; launch cleanup — DONE
+- Leo confirmed the owner approved the wording (including the privacy line and the two strings added on 2 Dec). `content/enquiry.json` `_meta.draft` is now false and the content test asserts that.
+- Cleanup at Leo's instruction: the two test enquiries were deleted from the production database by ID (tables empty, no follow-ups had gone out), and the 8 Vercel settings scoped to the `feature/enquiry-system` preview were removed. Production settings unchanged.
+- Gates: typecheck ✓ · lint ✓ · test ✓ (269 passing)
+- Milestone 5 is complete. Nothing is open.
